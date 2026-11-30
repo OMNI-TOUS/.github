@@ -4,7 +4,7 @@ Board: https://github.com/orgs/OMNI-TOUS/projects/1
 
 ## Dia a dia
 
-1. Abra a issue no repo do código, pelo formulário, e escolha a prioridade. Em poucos minutos ela aparece no board em Backlog, com Priority preenchida.
+1. Abra a issue no repo do código, pelo formulário, e escolha a prioridade. Em poucos minutos ela aparece no board em Backlog, com Priority preenchida, se não tiver uma issue pai e não tiver o rótulo `board:hide`.
 2. No planejamento, revise a Priority e mova para Ready o que o time vai fazer. A visão Kanban mostra só o que saiu do Backlog.
 3. Mova para In progress quando começar.
 4. No PR, coloque `Closes OMNI-TOUS/<repo>#<número>`. O card vai para In review sozinho e para Homologação no merge.

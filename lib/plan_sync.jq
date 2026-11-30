@@ -32,10 +32,22 @@ def stale_label_action($config):
   elif stale($config) then {type: "add_label", repo, number, label: $config.stale_label}
   else empty end;
 
+def has_parent:
+  .parent != null;
+
+def hidden_from_board($config):
+  has_parent or has_label($config.hide_label);
+
 def issue_actions($config):
-  (if on_board($config.project) then empty else add_item($config) end),
+  (
+    if hidden_from_board($config) then
+      (board_item($config.project) | if . then {type: "remove_item", item_id} else empty end)
+    elif on_board($config.project) then empty
+    else add_item($config)
+    end
+  ),
   stale_label_action($config),
-  priority_action($config);
+  (if hidden_from_board($config) then empty else priority_action($config) end);
 
 def pr_actions($config):
   ((.linked or has_label($config.skip_label)) as $ok

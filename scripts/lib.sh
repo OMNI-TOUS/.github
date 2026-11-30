@@ -8,6 +8,7 @@ DRY_RUN="${DRY_RUN:-true}"
 
 CARD_LINK_CONTEXT="card-link"
 SKIP_LABEL="sem-card"
+HIDE_LABEL="board:hide"
 STALE_LABEL="parado"
 PRIORITY_FIELD="Priority"
 STALE_DAYS=60
@@ -40,6 +41,7 @@ ISSUE_FIELDS="... on Issue {
   closedByPullRequestsReferences(first: $LINKED_PRS_LIMIT, includeClosedPrs: true) { nodes { updatedAt } }
   subIssuesSummary { total completed }
   subIssues(first: $SUB_ISSUES_LIMIT) { nodes { closedAt } }
+  parent { number }
   $PROJECT_ITEM_FIELDS
 }"
 

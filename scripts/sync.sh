@@ -46,10 +46,12 @@ collect() {
 plan() {
   jq --argjson project "$PROJECT_NUMBER" --arg now "$(now_iso)" \
     --argjson stale_days "$STALE_DAYS" --arg stale_label "$STALE_LABEL" --arg skip_label "$SKIP_LABEL" \
+    --arg hide_label "$HIDE_LABEL" \
     --slurpfile produto "$ROOT/config/produto-por-repo.json" \
     --argjson priority_options "$(priority_options)" \
     '. + {config: {project: $project, now: $now, stale_days: $stale_days, stale_label: $stale_label,
-                   skip_label: $skip_label, produto_by_repo: $produto[0], priority_options: $priority_options}}' \
+                   skip_label: $skip_label, hide_label: $hide_label, produto_by_repo: $produto[0],
+                   priority_options: $priority_options}}' \
     "$WORK/normalized.json" | run_jq plan_sync > "$WORK/actions.json"
 }
 
