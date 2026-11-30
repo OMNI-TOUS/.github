@@ -32,6 +32,7 @@ def issue:
     repo: .repository.name,
     assignees: .assignees.totalCount,
     form_priority: form_priority,
+    parent: .parent.number,
     sub_issues: sub_issues,
     labels: labels,
     labeled_at: labeled_at,

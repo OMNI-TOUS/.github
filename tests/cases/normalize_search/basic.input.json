@@ -102,6 +102,7 @@
     {
       "id": "I_2",
       "number": 8,
+      "parent": { "number": 3 },
       "createdAt": "2026-07-01T10:00:00Z",
       "updatedAt": "2026-07-02T10:00:00Z",
       "closedAt": null,
