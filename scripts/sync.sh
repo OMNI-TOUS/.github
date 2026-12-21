@@ -37,9 +37,10 @@ collect() {
   search_nodes "org:$ORG is:issue is:open archived:false" "$ISSUE_FIELDS" > "$WORK/issues.json"
   search_nodes "org:$ORG is:pr is:open archived:false" "$PR_FIELDS" > "$WORK/prs_raw.json"
   with_statuses "$WORK/prs_raw.json" > "$WORK/prs.json"
+  search_nodes "org:$ORG is:pr is:closed closed:>=$(days_ago "$CLOSED_PR_DAYS") archived:false" "$PR_FIELDS" > "$WORK/closed_prs.json"
   jq -n --arg context "$CARD_LINK_CONTEXT" \
-    --slurpfile issues "$WORK/issues.json" --slurpfile prs "$WORK/prs.json" \
-    '{context: $context, issues: $issues[0], prs: $prs[0]}' > "$WORK/raw.json"
+    --slurpfile issues "$WORK/issues.json" --slurpfile prs "$WORK/prs.json" --slurpfile closed_prs "$WORK/closed_prs.json" \
+    '{context: $context, issues: $issues[0], prs: $prs[0], closed_prs: $closed_prs[0]}' > "$WORK/raw.json"
   run_jq normalize_search "$WORK/raw.json" > "$WORK/normalized.json"
 }
 
@@ -70,6 +71,13 @@ remove_item() {
   gh api graphql -f project="$(project_id)" -f item="$(jq -r .item_id <<<"$1")" -f query='
     mutation($project: ID!, $item: ID!) {
       deleteProjectV2Item(input: {projectId: $project, itemId: $item}) { deletedItemId }
+    }' > /dev/null
+}
+
+archive_item() {
+  gh api graphql -f project="$(project_id)" -f item="$(jq -r .item_id <<<"$1")" -f query='
+    mutation($project: ID!, $item: ID!) {
+      archiveProjectV2Item(input: {projectId: $project, itemId: $item}) { item { id } }
     }' > /dev/null
 }
 
@@ -108,7 +116,7 @@ load_project
 collect
 plan
 
-echo "open issues: $(jq '.issues | length' "$WORK/normalized.json"), open PRs: $(jq '.prs | length' "$WORK/normalized.json")"
+echo "open issues: $(jq '.issues | length' "$WORK/normalized.json"), open PRs: $(jq '.prs | length' "$WORK/normalized.json"), closed PRs: $(jq '.closed_prs | length' "$WORK/normalized.json")"
 jq -r 'group_by(.type)[] | "\(.[0].type): \(length)"' "$WORK/actions.json"
 
 if is_dry_run; then

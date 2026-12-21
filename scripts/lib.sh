@@ -12,6 +12,7 @@ HIDE_LABEL="board:hide"
 STALE_LABEL="parado"
 PRIORITY_FIELD="Priority"
 STALE_DAYS=60
+CLOSED_PR_DAYS=2
 REVIEW_WAIT_DAYS=2
 STUCK_DAYS=14
 ACTION_LIST_SIZE=5
@@ -26,8 +27,9 @@ BOARD_TABLE_VIEW_URL="$BOARD_URL/views/$BOARD_TABLE_VIEW"
 
 PROJECT_ITEM_FIELDS='projectItems(first: 10) { nodes {
   id
+  isArchived
   project { number }
-  status: fieldValueByName(name: "Status") { ... on ProjectV2ItemFieldSingleSelectValue { name updatedAt } }
+  status: fieldValueByName(name: "Status") { ... on ProjectV2ItemFieldSingleSelectValue { name updatedAt creator { login } } }
   priority: fieldValueByName(name: "Priority") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
   cliente: fieldValueByName(name: "Cliente") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
 } }'
@@ -47,6 +49,7 @@ ISSUE_FIELDS="... on Issue {
 
 PR_FIELDS="... on PullRequest {
   id number title url createdAt mergedAt headRefOid
+  author { login }
   repository { name }
   labels(first: 20) { nodes { name } }
   closingIssuesReferences { totalCount }

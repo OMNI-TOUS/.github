@@ -15,9 +15,11 @@ Não precisa arrastar card para In review nem para Homologação.
 
 ## PR sem card
 
-Bump de versão, ajuste de CI e afins: coloque o rótulo `sem-card`.
+Bump de versão, ajuste de CI e afins: coloque o rótulo `sem-card`. PR do Dependabot já conta como `sem-card`, não precisa do rótulo.
 
 PR sem `Closes` e sem `sem-card` fica com o check `card-link` amarelo (pendente) e aparece no board até ser ligado a uma issue. O check não bloqueia o merge.
+
+PR fechado ou mergeado com card em Backlog ou sem status tem o card arquivado em até 2 dias. Card em outro status fica como está.
 
 ## Rótulo `parado`
 

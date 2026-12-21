@@ -4,6 +4,8 @@ def project_items:
     item_id: .id,
     status: .status.name,
     status_since: .status.updatedAt,
+    status_by: .status.creator.login,
+    archived: .isArchived,
     priority: .priority.name,
     cliente: .cliente.name
   }];
@@ -50,6 +52,7 @@ def pr($context):
     sha: .headRefOid,
     labels: labels,
     linked: (.closingIssuesReferences.totalCount > 0),
+    dependabot: (.author.login == "dependabot"),
     reviews: .reviews.totalCount,
     card_link_state: card_link_state($context),
     project_items: project_items
@@ -58,5 +61,6 @@ def pr($context):
 .context as $context
 | {
     issues: [.issues[] | issue],
-    prs: [.prs[] | pr($context)]
+    prs: [.prs[] | pr($context)],
+    closed_prs: [.closed_prs[]? | pr($context)]
   }
