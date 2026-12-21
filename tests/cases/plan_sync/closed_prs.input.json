@@ -1,0 +1,25 @@
+{
+  "config": {
+    "project": 1,
+    "now": "2026-12-21T12:00:00Z",
+    "stale_days": 60,
+    "stale_label": "parado",
+    "skip_label": "sem-card",
+    "hide_label": "board:hide",
+    "priority_options": ["urgente", "normal", "baixa"],
+    "produto_by_repo": {"omni-sst": "SST", "omni-esocial": "eSocial"}
+  },
+  "issues": [
+    {"id": "I_backlog_card", "repo": "omni-sst", "number": 1, "updatedAt": "2026-12-20T00:00:00Z", "labels": [], "labeled_at": {}, "linked_pr_updates": [], "project_items": [{"project": 1, "item_id": "PVTI_issue", "status": "Backlog", "status_by": "github-project-automation", "archived": false}]}
+  ],
+  "prs": [],
+  "closed_prs": [
+    {"id": "PR_closed_backlog", "repo": "omni-core", "number": 30, "project_items": [{"project": 1, "item_id": "PVTI_closed_backlog", "status": "Backlog", "status_by": "github-project-automation", "archived": false}]},
+    {"id": "PR_closed_no_status", "repo": "omni-core", "number": 31, "project_items": [{"project": 1, "item_id": "PVTI_closed_no_status", "status": null, "status_by": null, "archived": false}]},
+    {"id": "PR_closed_done", "repo": "omni-core", "number": 32, "project_items": [{"project": 1, "item_id": "PVTI_closed_done", "status": "Done", "status_by": "github-project-automation", "archived": false}]},
+    {"id": "PR_closed_in_review", "repo": "omni-core", "number": 33, "project_items": [{"project": 1, "item_id": "PVTI_closed_in_review", "status": "In review", "status_by": "maria-souza", "archived": false}]},
+    {"id": "PR_closed_archived", "repo": "omni-core", "number": 34, "project_items": [{"project": 1, "item_id": "PVTI_closed_archived", "status": "Backlog", "status_by": "github-project-automation", "archived": true}]},
+    {"id": "PR_closed_no_card", "repo": "omni-core", "number": 35, "project_items": []},
+    {"id": "PR_closed_other_board", "repo": "omni-core", "number": 36, "project_items": [{"project": 4, "item_id": "PVTI_closed_other", "status": "Backlog", "status_by": null, "archived": false}]}
+  ]
+}

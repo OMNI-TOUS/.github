@@ -21,12 +21,16 @@
         "nodes": [
           {
             "id": "PVTI_1",
+            "isArchived": false,
             "project": {
               "number": 1
             },
             "status": {
               "name": "Done",
-              "updatedAt": "2026-07-03T10:00:00Z"
+              "updatedAt": "2026-07-03T10:00:00Z",
+              "creator": {
+                "login": "github-project-automation"
+              }
             },
             "priority": {
               "name": "urgente"
@@ -139,6 +143,9 @@
   "prs": [
     {
       "id": "PR_1",
+      "author": {
+        "login": "dependabot"
+      },
       "number": 12,
       "createdAt": "2026-10-10T10:00:00Z",
       "mergedAt": null,
@@ -197,6 +204,7 @@
         "nodes": [
           {
             "id": "PVTI_9",
+            "isArchived": true,
             "project": {
               "number": 1
             },
@@ -209,6 +217,52 @@
       "statuses": [],
       "title": "PR two",
       "url": "https://github.com/OMNI-TOUS/omni-core/pull/13"
+    }
+  ],
+  "closed_prs": [
+    {
+      "id": "PR_3",
+      "number": 14,
+      "createdAt": "2026-12-01T10:00:00Z",
+      "mergedAt": null,
+      "repository": {
+        "name": "omni-core"
+      },
+      "headRefOid": "789abc",
+      "author": {
+        "login": "ana"
+      },
+      "labels": {
+        "nodes": []
+      },
+      "closingIssuesReferences": {
+        "totalCount": 0
+      },
+      "reviews": {
+        "totalCount": 0
+      },
+      "projectItems": {
+        "nodes": [
+          {
+            "id": "PVTI_10",
+            "isArchived": false,
+            "project": {
+              "number": 1
+            },
+            "status": {
+              "name": "Backlog",
+              "updatedAt": "2026-12-01T10:00:00Z",
+              "creator": {
+                "login": "ana"
+              }
+            },
+            "priority": null,
+            "cliente": null
+          }
+        ]
+      },
+      "title": "PR three",
+      "url": "https://github.com/OMNI-TOUS/omni-core/pull/14"
     }
   ]
 }
