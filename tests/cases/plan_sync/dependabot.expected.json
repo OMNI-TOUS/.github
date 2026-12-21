@@ -1,0 +1,10 @@
+[
+  {"type": "set_status", "repo": "omni-core", "sha": "d20", "state": "success"},
+  {"type": "remove_item", "item_id": "PVTI_dep_backlog"},
+  {"type": "remove_item", "item_id": "PVTI_dep_done"},
+  {"type": "remove_item", "item_id": "PVTI_dep_no_status"},
+  {"type": "set_status", "repo": "omni-core", "sha": "d25", "state": "success"},
+  {"type": "remove_item", "item_id": "PVTI_skip_unchanged"},
+  {"type": "remove_item", "item_id": "PVTI_linked_changed"},
+  {"type": "remove_item", "item_id": "PVTI_skip_no_status"}
+]

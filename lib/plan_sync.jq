@@ -14,7 +14,13 @@ def priority_action($config):
     then {type: "set_priority", item_id: $item.item_id, priority: $priority}
     else empty end;
 
-def label_grace_seconds: 60;
+def grace_seconds: 60;
+
+def backlog_status: "Backlog";
+
+def status_changed:
+  .status_since != null and .status_created != null
+  and ((.status_since | fromdate) - (.status_created | fromdate)) > grace_seconds;
 
 def last_activity: [.updatedAt] + .linked_pr_updates | max;
 
@@ -23,7 +29,7 @@ def stale($config): days_between(last_activity; $config.now) > $config.stale_day
 def active_after_label($label):
   .labeled_at[$label] as $at
   | $at != null
-    and (((.updatedAt | fromdate) - ($at | fromdate) > label_grace_seconds)
+    and (((.updatedAt | fromdate) - ($at | fromdate) > grace_seconds)
          or any(.linked_pr_updates[]; . > $at));
 
 def stale_label_action($config):
@@ -50,15 +56,21 @@ def issue_actions($config):
   (if hidden_from_board($config) then empty else priority_action($config) end);
 
 def pr_actions($config):
-  ((.linked or has_label($config.skip_label)) as $ok
+  ((.linked or .dependabot or has_label($config.skip_label)) as $ok
+   | board_item($config.project) as $item
    | (if $ok then "success" else "pending" end) as $state
    | (if ($state | ascii_upcase) != .card_link_state
       then {type: "set_status", repo, sha, state: $state}
       else empty end),
-     (if .linked then
-        (board_item($config.project) | if . then {type: "remove_item", item_id} else empty end)
-      elif $ok or on_board($config.project) then empty
-      else add_item($config) end));
+     (if $item == null then (if $ok then empty else add_item($config) end)
+      elif .linked or .dependabot or ($ok and ($item | status_changed | not)) then {type: "remove_item", item_id: $item.item_id}
+      else empty end));
+
+def closed_pr_actions($config):
+  board_item($config.project)
+  | if . != null and (.archived | not) and (.status == null or .status == backlog_status)
+    then {type: "archive_item", item_id}
+    else empty end;
 
 .config as $config
-| [(.issues[] | issue_actions($config)), (.prs[] | pr_actions($config))]
+| [(.issues[] | issue_actions($config)), (.prs[] | pr_actions($config)), (.closed_prs[] | closed_pr_actions($config))]

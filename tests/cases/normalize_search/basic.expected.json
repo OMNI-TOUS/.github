@@ -11,8 +11,8 @@
       "labeled_at": {"parado": "2026-07-02T10:00:00Z", "bug": "2026-06-01T10:00:00Z"},
       "linked_pr_updates": ["2026-07-05T10:00:00Z", "2026-06-20T10:00:00Z"],
       "project_items": [
-        {"project": 1, "item_id": "PVTI_1", "status": "Done", "status_since": "2026-07-03T10:00:00Z", "priority": "urgente", "cliente": null},
-        {"project": 4, "item_id": "PVTI_2", "status": null, "status_since": null, "priority": null, "cliente": "PGE"}
+        {"project": 1, "item_id": "PVTI_1", "status": "Done", "status_since": "2026-07-03T10:00:00Z", "status_created": "2026-07-01T10:00:00Z", "archived": false, "priority": "urgente", "cliente": null},
+        {"project": 4, "item_id": "PVTI_2", "status": null, "status_since": null, "status_created": null, "archived": null, "priority": null, "cliente": "PGE"}
       ]
     },
     {
@@ -30,7 +30,7 @@
       "id": "PR_1", "repo": "omni-sst", "number": 12, "sha": "abc123",
       "title": "PR one", "url": "https://github.com/OMNI-TOUS/omni-sst/pull/12",
       "createdAt": "2026-10-10T10:00:00Z", "mergedAt": null,
-      "labels": [], "linked": true, "reviews": 0,
+      "labels": [], "linked": true, "dependabot": true, "reviews": 0,
       "card_link_state": "FAILURE",
       "project_items": []
     },
@@ -38,9 +38,19 @@
       "id": "PR_2", "repo": "omni-core", "number": 13, "sha": "def456",
       "title": "PR two", "url": "https://github.com/OMNI-TOUS/omni-core/pull/13",
       "createdAt": "2026-10-11T10:00:00Z", "mergedAt": "2026-10-12T10:00:00Z",
-      "labels": ["sem-card"], "linked": false, "reviews": 1,
+      "labels": ["sem-card"], "linked": false, "dependabot": false, "reviews": 1,
       "card_link_state": null,
-      "project_items": [{"project": 1, "item_id": "PVTI_9", "status": null, "status_since": null, "priority": null, "cliente": null}]
+      "project_items": [{"project": 1, "item_id": "PVTI_9", "status": null, "status_since": null, "status_created": null, "archived": true, "priority": null, "cliente": null}]
+    }
+  ],
+  "closed_prs": [
+    {
+      "id": "PR_3", "repo": "omni-core", "number": 14, "sha": "789abc",
+      "title": "PR three", "url": "https://github.com/OMNI-TOUS/omni-core/pull/14",
+      "createdAt": "2026-12-01T10:00:00Z", "mergedAt": null,
+      "labels": [], "linked": false, "dependabot": false, "reviews": 0,
+      "card_link_state": null,
+      "project_items": [{"project": 1, "item_id": "PVTI_10", "status": "Backlog", "status_since": "2026-12-01T10:00:00Z", "status_created": "2026-12-01T10:00:00Z", "archived": false, "priority": null, "cliente": null}]
     }
   ]
 }

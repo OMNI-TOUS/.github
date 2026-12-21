@@ -29,6 +29,7 @@
     {"id": "I_hide_on_board", "repo": "omni-sst", "number": 23, "updatedAt": "2026-10-18T00:00:00Z", "labels": ["board:hide"], "labeled_at": {}, "linked_pr_updates": [], "project_items": [{"project": 1, "item_id": "PVTI_hide"}]},
     {"id": "I_child_priority", "repo": "omni-esocial", "number": 24, "updatedAt": "2026-10-18T00:00:00Z", "parent": 100, "form_priority": "normal", "labels": [], "labeled_at": {}, "linked_pr_updates": [], "project_items": [{"project": 1, "item_id": "PVTI_child_pri", "priority": null}]}
   ],
+  "closed_prs": [],
   "prs": [
     {"id": "PR_unlinked_new", "repo": "omni-sst", "number": 10, "sha": "s10", "labels": [], "linked": false, "card_link_state": null, "project_items": []},
     {"id": "PR_linked_on_board", "repo": "omni-core", "number": 11, "sha": "s11", "labels": [], "linked": true, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_pr11"}]},
