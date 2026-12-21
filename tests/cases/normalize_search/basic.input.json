@@ -27,10 +27,8 @@
             },
             "status": {
               "name": "Done",
-              "updatedAt": "2026-07-03T10:00:00Z",
-              "creator": {
-                "login": "github-project-automation"
-              }
+              "createdAt": "2026-07-01T10:00:00Z",
+              "updatedAt": "2026-07-03T10:00:00Z"
             },
             "priority": {
               "name": "urgente"
@@ -251,10 +249,8 @@
             },
             "status": {
               "name": "Backlog",
-              "updatedAt": "2026-12-01T10:00:00Z",
-              "creator": {
-                "login": "ana"
-              }
+              "createdAt": "2026-12-01T10:00:00Z",
+              "updatedAt": "2026-12-01T10:00:00Z"
             },
             "priority": null,
             "cliente": null

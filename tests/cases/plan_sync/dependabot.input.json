@@ -1,23 +1,16 @@
 {
-  "config": {
-    "project": 1,
-    "now": "2026-12-21T12:00:00Z",
-    "stale_days": 60,
-    "stale_label": "parado",
-    "skip_label": "sem-card",
-    "hide_label": "board:hide",
-    "priority_options": ["urgente", "normal", "baixa"],
-    "produto_by_repo": {"omni-sst": "SST", "omni-esocial": "eSocial"}
-  },
+  "config": {"project": 1, "now": "2026-12-21T12:00:00Z", "stale_days": 60, "stale_label": "parado", "skip_label": "sem-card", "hide_label": "board:hide", "priority_options": ["urgente", "normal", "baixa"], "produto_by_repo": {"omni-sst": "SST", "omni-esocial": "eSocial"}},
   "issues": [],
   "prs": [
     {"id": "PR_dep_new", "repo": "omni-core", "number": 20, "sha": "d20", "labels": [], "linked": false, "dependabot": true, "card_link_state": null, "project_items": []},
-    {"id": "PR_dep_backlog", "repo": "omni-core", "number": 21, "sha": "d21", "labels": [], "linked": false, "dependabot": true, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_dep_backlog", "status": "Backlog", "status_by": "github-project-automation", "archived": false}]},
-    {"id": "PR_dep_done", "repo": "omni-core", "number": 22, "sha": "d22", "labels": [], "linked": false, "dependabot": true, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_dep_done", "status": "Done", "status_by": "github-project-automation", "archived": false}]},
-    {"id": "PR_dep_no_status", "repo": "omni-core", "number": 23, "sha": "d23", "labels": [], "linked": false, "dependabot": true, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_dep_no_status", "status": null, "status_by": null, "archived": false}]},
-    {"id": "PR_skip_person", "repo": "omni-core", "number": 24, "sha": "d24", "labels": ["sem-card"], "linked": false, "dependabot": false, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_skip_person", "status": "Homologação", "status_by": "maria-souza", "archived": false}]},
-    {"id": "PR_skip_backlog", "repo": "omni-core", "number": 25, "sha": "d25", "labels": ["sem-card"], "linked": false, "dependabot": false, "card_link_state": "FAILURE", "project_items": [{"project": 1, "item_id": "PVTI_skip_backlog", "status": "Backlog", "status_by": "github-project-automation", "archived": false}]},
-    {"id": "PR_linked_person", "repo": "omni-core", "number": 26, "sha": "d26", "labels": [], "linked": true, "dependabot": false, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_linked_person", "status": "Homologação", "status_by": "maria-souza", "archived": false}]}
+    {"id": "PR_dep_backlog", "repo": "omni-core", "number": 21, "sha": "d21", "labels": [], "linked": false, "dependabot": true, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_dep_backlog", "status": "Backlog", "status_since": "2026-12-06T10:00:00Z", "status_created": "2026-12-06T10:00:00Z", "archived": false}]},
+    {"id": "PR_dep_done", "repo": "omni-core", "number": 22, "sha": "d22", "labels": [], "linked": false, "dependabot": true, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_dep_done", "status": "Done", "status_since": "2026-12-14T10:00:00Z", "status_created": "2026-12-06T10:00:00Z", "archived": false}]},
+    {"id": "PR_dep_no_status", "repo": "omni-core", "number": 23, "sha": "d23", "labels": [], "linked": false, "dependabot": true, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_dep_no_status", "status": null, "status_since": null, "status_created": null, "archived": false}]},
+    {"id": "PR_skip_changed", "repo": "omni-core", "number": 24, "sha": "d24", "labels": ["sem-card"], "linked": false, "dependabot": false, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_skip_changed", "status": "Homologação", "status_since": "2026-12-14T10:00:00Z", "status_created": "2026-12-06T10:00:00Z", "archived": false}]},
+    {"id": "PR_skip_unchanged", "repo": "omni-core", "number": 25, "sha": "d25", "labels": ["sem-card"], "linked": false, "dependabot": false, "card_link_state": "FAILURE", "project_items": [{"project": 1, "item_id": "PVTI_skip_unchanged", "status": "Backlog", "status_since": "2026-12-06T10:00:10Z", "status_created": "2026-12-06T10:00:00Z", "archived": false}]},
+    {"id": "PR_linked_changed", "repo": "omni-core", "number": 26, "sha": "d26", "labels": [], "linked": true, "dependabot": false, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_linked_changed", "status": "Homologação", "status_since": "2026-12-14T10:00:00Z", "status_created": "2026-12-06T10:00:00Z", "archived": false}]},
+    {"id": "PR_skip_team", "repo": "omni-core", "number": 27, "sha": "d27", "labels": ["sem-card"], "linked": false, "dependabot": false, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_skip_team", "status": "Bloqueado", "status_since": "2026-12-11T10:00:00Z", "status_created": "2026-11-01T10:00:00Z", "archived": false}]},
+    {"id": "PR_skip_no_status", "repo": "omni-core", "number": 28, "sha": "d28", "labels": ["sem-card"], "linked": false, "dependabot": false, "card_link_state": "SUCCESS", "project_items": [{"project": 1, "item_id": "PVTI_skip_no_status", "status": null, "status_since": null, "status_created": null, "archived": false}]}
   ],
   "closed_prs": []
 }
