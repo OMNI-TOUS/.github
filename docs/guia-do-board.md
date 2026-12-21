@@ -15,7 +15,7 @@ Não precisa arrastar card para In review nem para Homologação.
 
 ## PR sem card
 
-Bump de versão, ajuste de CI e afins: coloque o rótulo `sem-card`. PR do Dependabot já conta como `sem-card`, não precisa do rótulo.
+Bump de versão, ajuste de CI e afins: coloque o rótulo `sem-card`. PR do Dependabot já conta como `sem-card`, não precisa do rótulo. O card de um PR `sem-card` sai do board, a menos que alguém tenha mudado o Status dele. O card de PR do Dependabot sai sempre.
 
 PR sem `Closes` e sem `sem-card` fica com o check `card-link` amarelo (pendente) e aparece no board até ser ligado a uma issue. O check não bloqueia o merge.
 

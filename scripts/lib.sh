@@ -29,7 +29,7 @@ PROJECT_ITEM_FIELDS='projectItems(first: 10) { nodes {
   id
   isArchived
   project { number }
-  status: fieldValueByName(name: "Status") { ... on ProjectV2ItemFieldSingleSelectValue { name updatedAt creator { login } } }
+  status: fieldValueByName(name: "Status") { ... on ProjectV2ItemFieldSingleSelectValue { name createdAt updatedAt } }
   priority: fieldValueByName(name: "Priority") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
   cliente: fieldValueByName(name: "Cliente") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
 } }'

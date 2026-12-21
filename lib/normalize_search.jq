@@ -4,7 +4,7 @@ def project_items:
     item_id: .id,
     status: .status.name,
     status_since: .status.updatedAt,
-    status_by: .status.creator.login,
+    status_created: .status.createdAt,
     archived: .isArchived,
     priority: .priority.name,
     cliente: .cliente.name
